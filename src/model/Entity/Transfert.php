@@ -1,6 +1,6 @@
 <?php
 
-
+require_once dirname(__DIR__)."/Entity/StatutTransfert.php";
 class Transfert
 {
     private int $id;

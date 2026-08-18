@@ -2,9 +2,6 @@
 
 require_once dirname(__DIR__)."/Entity/Inscription.php";
 
-//require_once dirname(__DIR__)."/src/core/Database.php";
-
-
 
 class InscriptionRepository
 {

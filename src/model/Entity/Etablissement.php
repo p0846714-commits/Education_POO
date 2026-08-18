@@ -1,6 +1,5 @@
 <?php
 
-namespace GestionNotePooV2\Entity;
 
 class Etablissement
 {

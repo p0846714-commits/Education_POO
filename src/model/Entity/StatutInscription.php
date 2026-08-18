@@ -1,5 +1,4 @@
 <?php
-namespace GestionNotePooV2\Entity;
 
 enum StatutIncription : string{
     case EN_ATTENTE = "EN ATTENTE";

@@ -1,6 +1,6 @@
 <?php
 
-namespace GestionNotePooV2\Core;
+require_once dirname(__DIR__)."/controller/InscriptionController.php";
 
 class Router
 {
@@ -10,7 +10,7 @@ class Router
     {
         $this->routes = [
             '/' => [
-                'controller' => 'GestionNotePooV2\Controller\EleveController',
+                'controller' => 'Education\Controller\EleveController',
                 'action' => 'index'
             ]
 

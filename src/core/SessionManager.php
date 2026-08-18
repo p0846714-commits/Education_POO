@@ -1,5 +1,4 @@
 <?php
-namespace GestionNotePooV2\Core;
 
 class SessionManager
 {

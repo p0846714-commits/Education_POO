@@ -2,7 +2,6 @@
 
 
 
-
 class Database
 {
 
@@ -12,7 +11,7 @@ class Database
     {
         try {
             $instance = null;
-            $dsn = "pgsql:host=localhost;dbname=gestion_note_v2";
+            $dsn = "pgsql:host=localhost;dbname=education";
             $instance = new \PDO($dsn, "postgres", "postgres");
             $instance->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
             return $instance;

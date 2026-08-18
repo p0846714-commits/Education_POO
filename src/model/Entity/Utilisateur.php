@@ -1,17 +1,20 @@
 <?php
 
-namespace GestionNotePooV2\Entity;
-
-class Annescolaire
+require_once dirname(__DIR__)."/Entity/Role.php";
+class Utilisateur
 {
     private int $id;
-    private string $annee;
-    private int $estActif;
+    private string $nomcomplet;
+    private string $login;
+    private string $password;
+    private Role $role;
 
-    public function __construct(string $annee, int $estActif = 0)
+    public function __construct(string $nomcomplet, string $login, string $password, Role $role)
     {
-        $this->annee = $annee;
-        $this->estActif = $estActif;
+        $this->nomcomplet = $nomcomplet;
+        $this->login = $login;
+        $this->password = $password;
+        $this->role = $role;
     }
 
     public function getId(): int
@@ -19,14 +22,24 @@ class Annescolaire
         return $this->id;
     }
 
-    public function getAnnee(): string
+    public function getNomComplet(): string
     {
-        return $this->annee;
+        return $this->nomcomplet;
     }
 
-    public function getEstActif(): int
+    public function getlogin(): string
     {
-        return $this->estActif;
+        return $this->login;
+    }
+
+    public function getPassword(): string
+    {
+        return $this->password;
+    }
+
+    public function getRole(): Role
+    {
+        return $this->role;
     }
 
     public function setId(int $id): void
@@ -34,13 +47,23 @@ class Annescolaire
         $this->id = $id;
     }
 
-    public function setAnnee(string $annee): void
+    public function setNomComplet(string $nomcomplet): void
     {
-        $this->annee = $annee;
+        $this->nomcomplet = $nomcomplet;
     }
 
-    public function setEstActif(int $estActif): void
+    public function setlogin(string $login): void
     {
-        $this->estActif = $estActif;
+        $this->login = $login;
+    }
+
+    public function setpassword(string $password): void
+    {
+        $this->password = $password;
+    }
+
+    public function setRole(ROle $role): void
+    {
+        $this->role = $role;
     }
 }
