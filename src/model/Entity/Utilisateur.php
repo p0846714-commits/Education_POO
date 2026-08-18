@@ -1,23 +1,46 @@
 <?php
 
+namespace GestionNotePooV2\Entity;
 
-class Utilisateur 
+class Annescolaire
 {
-    public string $nom;
-    public string $prenom;
-    public string $login;
-    public string $password;
-    public Role   $role;
+    private int $id;
+    private string $annee;
+    private int $estActif;
 
-    public function __construct(string $nom, string $prenom, string $login, string $password, Role   $role)
+    public function __construct(string $annee, int $estActif = 0)
     {
-        
-        $this -> nom = $nom;
-        $this -> prenom = $prenom;
-        $this -> login = $login;
-        $this -> password = $password;
-        $this -> role = $role;
-
+        $this->annee = $annee;
+        $this->estActif = $estActif;
     }
-    
+
+    public function getId(): int
+    {
+        return $this->id;
+    }
+
+    public function getAnnee(): string
+    {
+        return $this->annee;
+    }
+
+    public function getEstActif(): int
+    {
+        return $this->estActif;
+    }
+
+    public function setId(int $id): void
+    {
+        $this->id = $id;
+    }
+
+    public function setAnnee(string $annee): void
+    {
+        $this->annee = $annee;
+    }
+
+    public function setEstActif(int $estActif): void
+    {
+        $this->estActif = $estActif;
+    }
 }

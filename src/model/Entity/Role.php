@@ -1,13 +1,34 @@
 <?php
 
-class Role 
-{
-      public string $role;
+namespace GestionNotePooV2\Entity;
 
-    public function __construct(string $role)
+class Role
+{
+    private int $id;
+    private string $nom;
+
+    public function __construct(string $nom)
     {
-        $this -> role = $role;
+        $this->nom = $nom;
     }
 
+    public function getId(): int
+    {
+        return $this->id;
+    }
 
+    public function getnom(): string
+    {
+        return $this->nom;
+    }
+
+    public function setId(int $id): void
+    {
+        $this->id = $id;
+    }
+
+    public function setnom(string $nom): void
+    {
+        $this->nom = $nom;
+    }
 }

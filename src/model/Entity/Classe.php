@@ -1,17 +1,45 @@
 <?php
 
-class Classe 
-  {
 
-  public  string $nomClasse;
-  public etablissement $etablissement_id;
+class Classe
+{
+    private int $id;
+    private string $nom;
+    private Etablissement $etablissement;
 
-  public function __construct(string $nomClasse, etablissement $etablissement_id)
-  {
+    public function __construct(string $nom, Etablissement $etablissement)
+    {
+        $this->nom = $nom;
+        $this->etablissement = $etablissement;
+    }
 
-    $this -> nomClasse = $nomClasse;
-    $this -> etablissement_id = $etablissement_id;
+    public function getId(): int
+    {
+        return $this->id;
+    }
 
-  }
+    public function getNom(): string
+    {
+        return $this->nom;
+    }
 
-  }  
+    public function getEtablissement(): Etablissement
+    {
+        return $this->etablissement;
+    }
+
+    public function setId(int $id): void
+    {
+        $this->id = $id;
+    }
+
+    public function setNom(string $nom): void
+    {
+        $this->nom = $nom;
+    }
+
+    public function setEtablissement(Etablissement $etablissement): void
+    {
+        $this->etablissement = $etablissement;
+    }
+}
