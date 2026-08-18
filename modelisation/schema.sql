@@ -1,10 +1,14 @@
-annee(id SERIAL PRIMARY KEY,nom VARCHAR (30) UNIQUE NOT NULL, date DATE DEFAULT CURRENT_DATE);
-eleves( id SERIAL PRIMARY KEY, nom VARCHAR (50) NOT NULL, prenom VARCHAR (50) NOT NULL, matricule VARCHAR (30) UNIQUE NOT NULL);
-classes( id SERIAL PRIMARY KEY,nomClasse VARCHAR (30) UNIQUE NOT NULL);
-inscriptions(id SERIAL PRIMARY KEY, annee_id INT REFERENCES anneeScolaires(id) ON DELETE CASCADE , eleve_id INT REFERENCES eleves(id) ON DELETE CASCADE, classe_id INT REFERENCES classes(id) ON DELETE CASCADE);
-roles(id SERIAL PRIMARY KEY, nomRole VARCHAR (50) NOT NULL);
-utilisateurs(id SERIAL PRIMARY KEY,nom VARCHAR (50) NOT NULL,prenom VARCHAR (50) NOT NULL,telephone VARCHAR (30) UNIQUE NOT NULL,email VARCHAR (30) UNIQUE NOT NULL,role_id INT REFERENCES roles(id));
-transfert(id SERIAL,statut VARCHAR(25));
+
+anneeScolaires(id SERIAL PRIMARY KEY,annee VARCHAR(50));
+statuts(id SERIAL PRIMARY KEY,nom VARCHAR(50) NOT NULL);
+eleves(id SERIAL PRIMARY KEY,id_responsable int REFERENCES responsables(id),ref VARCHAR(50) not NULL,prenom VARCHAR(50) not NULL,nom VARCHAR(50) not NULL,numero VARCHAR(50) not NULL,adresse VARCHAR(50) DEFAULT null,id_statut int REFERENCES statuts(id));
+classes(id SERIAL PRIMARY KEY,id_etablissement int REFERENCES etablissements(id),nom VARCHAR(50) NOT null unique);
+responsables(id SERIAL PRIMARY KEY,prenom VARCHAR(50) not NULL,nom VARCHAR(50) not NULL,numero VARCHAR(50) not NULL,adresse VARCHAR(50) NOT NULL);
+utilisateurs(id SERIAL PRIMARY KEY, prenom VARCHAR(50) not NULL, nom VARCHAR(50) not NULL, login VARCHAR(50) UNIQUE NOT NULL, password VARCHAR(50) NOT NULL, role_id int REFERENCES roles(id));
+roles(id SERIAL PRIMARY KEY, role VARCHAR(50) NOT null);
+etablissements( id SERIAL PRIMARY KEY, nom VARCHAR(50) NOT null unique);
+inscriptions(id SERIAL PRIMARY KEY,id_eleve int REFERENCES eleves(id),id_annee int REFERENCES anneeScolaires(id),id_classe int REFERENCES classes(id),id_utilisateur int REFERENCES utilisateurs(id));
+
 
 
 
