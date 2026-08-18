@@ -8,7 +8,7 @@ class Classe
 
   public function __construct(string $nomClasse,  int $id)
   {
-    
+    $this -> nomClasse = $nomClasse;
 
   }
 
